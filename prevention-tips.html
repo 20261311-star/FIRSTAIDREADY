@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FirstAidReady provides basic first aid awareness, safety tips, and educational resources.">
+
+    <title>Prevention Tips | FirstAidReady</title>
+
+    <style>
+        :root {
+            --bg: #0b1722;
+            --panel: #132638;
+            --panel2: #1a3043;
+            --text: #f5f7fa;
+            --muted: #bdc9d3;
+            --red: #e03a3e;
+            --blue: #6f9dbc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 105px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* HEADER */
+        .site-header {
+            width: 100%;
+            min-height: 90px;
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #101f2c;
+            border-bottom: 1px solid #2a3b4a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-link img {
+            width: 220px;
+            max-height: 75px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* NAVIGATION */
+        .menu {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .menu a {
+            padding: 12px 10px;
+            color: #e9eef2;
+            text-decoration: none;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: background .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--red);
+            color: white;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 520px;
+            margin: 24px clamp(18px, 3vw, 42px) 0;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            padding: 55px clamp(24px, 5vw, 75px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .hero-image {
+            min-height: 420px;
+            margin: 18px;
+            background: var(--panel2);
+            overflow: hidden;
+            border-radius: 12px;
+            align-self: stretch;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .eyebrow {
+            color: var(--red);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.6rem);
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+        }
+
+        h1 span {
+            color: var(--red);
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            max-width: 650px;
+        }
+
+        .accent-line {
+            height: 4px;
+            width: 76px;
+            background: var(--red);
+        }
+
+        /* SAFETY TIPS */
+        .steps-list {
+            font-size: 1.05rem;
+            max-width: 760px;
+            padding-left: 22px;
+        }
+
+        .steps-list li {
+            margin: 10px 0;
+            color: var(--muted);
+        }
+
+        .steps-list li::marker {
+            color: var(--red);
+        }
+
+        /* VIDEO LIBRARY */
+        .video-section {
+            padding: 58px clamp(22px, 6vw, 90px);
+            background: #0e1d2a;
+        }
+
+        .section-intro {
+            max-width: 750px;
+            margin-bottom: 26px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--panel);
+            border: 1px solid #294154;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .video-card h3 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin: 12px 2px 4px;
+        }
+
+        .video-card p {
+            font-size: .9rem;
+            margin: 0 2px 8px;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 6px;
+            background: #000;
+        }
+
+        /* EXTERNAL RESOURCES */
+        .resources {
+            padding: 58px clamp(22px, 6vw, 90px);
+            background: var(--panel2);
+        }
+
+        .resource-links {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .resource-card {
+            display: block;
+            background: var(--panel);
+            border: 1px solid #294154;
+            border-radius: 10px;
+            padding: 24px;
+            text-decoration: none;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--red);
+        }
+
+        .resource-card strong {
+            display: block;
+            color: white;
+            margin-bottom: 7px;
+        }
+
+        .resource-card span {
+            font-size: .92rem;
+            color: var(--muted);
+        }
+
+        /* FOOTER - SAME AS INTRODUCTION PAGE */
+        footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 18px 25px;
+            text-align: center;
+            background: var(--panel);
+            border-top: 1px solid #3a5266;
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.35);
+            z-index: 9999;
+        }
+
+        footer p {
+            margin: 0 0 4px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1100px) {
+            .site-header {
+                flex-direction: column;
+                justify-content: center;
+                gap: 8px;
+                padding: 12px 15px;
+            }
+
+            .menu {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin: 18px;
+            }
+
+            .hero-copy {
+                padding: 40px 22px;
+            }
+
+            .hero-image {
+                min-height: 300px;
+                margin: 0 16px 16px;
+            }
+
+            .hero-image img {
+                min-height: 300px;
+                max-height: 400px;
+            }
+
+            .resource-links {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-bottom: 120px;
+            }
+
+            .logo-link img {
+                width: 190px;
+            }
+
+            .menu a {
+                padding: 10px 7px;
+                font-size: 10px;
+            }
+
+            .hero {
+                margin: 14px;
+            }
+
+            .hero-copy {
+                padding: 35px 18px;
+            }
+
+            .video-section,
+            .resources {
+                padding: 35px 18px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                width: 100%;
+                bottom: 0;
+                padding: 14px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header class="site-header">
+
+        <a href="index.html" class="logo-link">
+            <img src="LOGO.webp" alt="FirstAidReady Logo">
+        </a>
+
+        <nav class="menu" aria-label="Main navigation">
+            <a href="index.html">Introduction</a>
+            <a href="why-it-matters.html">Why It Matters</a>
+            <a href="basic-steps.html">Basic Steps</a>
+            <a href="common-situations.html">Common Situations</a>
+            <a href="when-to-call.html">When to Call</a>
+            <a href="prevention-tips.html" class="active" aria-current="page">Prevention Tips</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    SAFETY STARTS BEFORE AN EMERGENCY
+                </p>
+
+                <h1>
+                    Prevention
+                    <span>Tips</span>
+                </h1>
+
+                <div class="accent-line"></div>
+
+                <p class="lead">
+                    Small safety habits at home, school, and work can
+                    reduce the chance of accidents.
+                </p>
+
+                <ul class="steps-list">
+
+                    <li>
+                        Keep a stocked first aid kit in an easy-to-reach place.
+                    </li>
+
+                    <li>
+                        Keep floors and walkways clear and clean up spills promptly.
+                    </li>
+
+                    <li>
+                        Store medicines and household chemicals safely
+                        and out of children's reach.
+                    </li>
+
+                    <li>
+                        Learn first aid and CPR from a qualified training provider.
+                    </li>
+
+                    <li>
+                        Know your local emergency number and share important
+                        safety information with family members.
+                    </li>
+
+                    <li>
+                        Use appropriate protective equipment for activities
+                        and follow safety instructions.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="12.png" alt="Hands preparing a bandage">
+            </div>
+
+        </section>
+
+        <!-- VIDEO LIBRARY -->
+        <section class="video-section">
+
+            <div class="section-intro">
+
+                <p class="eyebrow">WATCH AND LEARN</p>
+
+                <h2>First Aid Video Library</h2>
+
+                <p>
+                    These five videos are for general education.
+                    Watching a video is not a replacement for hands-on
+                    instruction from a qualified first aid trainer.
+                </p>
+
+            </div>
+
+            <div class="video-grid">
+
+                <article class="video-card">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/NkQe_mN1880"
+                        title="Primary survey (DRABC)"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>Primary survey (DRABC)</h3>
+                    <p>
+                        Learn a structured way to assess an emergency
+                        scene and person.
+                    </p>
+                </article>
+
+                <article class="video-card">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/7aiWlY6KKnE"
+                        title="Recovery position"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>Recovery position</h3>
+                    <p>
+                        Educational demonstration of the recovery position.
+                    </p>
+                </article>
+
+                <article class="video-card">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/40fZ-1-LC9s"
+                        title="Adult CPR"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>Adult CPR</h3>
+                    <p>
+                        Watch a CPR demonstration; practical skills
+                        require certified training.
+                    </p>
+                </article>
+
+                <article class="video-card">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/zJf-Yzo_Ytw"
+                        title="Helping a choking adult"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>Helping a choking adult</h3>
+                    <p>
+                        Learn about responding to an adult choking emergency.
+                    </p>
+                </article>
+
+                <article class="video-card">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/2yg1XNnpzU8"
+                        title="Stopping severe bleeding"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>Stopping severe bleeding</h3>
+                    <p>
+                        Learn why urgent help and bleeding control matter.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- EXTERNAL LEARNING LINKS -->
+        <section class="resources">
+
+            <div class="section-intro">
+
+                <p class="eyebrow">TRUSTED SOURCES</p>
+
+                <h2>External Learning Links</h2>
+
+                <p>
+                    Visit these organizations for additional information
+                    and formal training opportunities.
+                </p>
+
+            </div>
+
+            <div class="resource-links">
+
+                <a
+                    class="resource-card"
+                    href="https://www.redcross.org.uk/first-aid/learn-first-aid/videos"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <strong>British Red Cross – First aid videos ↗</strong>
+
+                    <span>
+                        Short learning videos covering essential first aid skills.
+                    </span>
+
+                </a>
+
+                <a
+                    class="resource-card"
+                    href="https://redcross.org.ph/trainings/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <strong>Philippine Red Cross – Training ↗</strong>
+
+                    <span>
+                        Information about first aid and basic life support
+                        courses in the Philippines.
+                    </span>
+
+                </a>
+
+                <a
+                    class="resource-card"
+                    href="https://www.redcross.org/take-a-class/first-aid"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <strong>American Red Cross – First aid and CPR ↗</strong>
+
+                    <span>
+                        Explore first aid and CPR learning and training options.
+                    </span>
+
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>FirstAidReady • Basic First Aid Awareness</p>
+
+        <p>
+            Educational information only. It does not replace professional
+            medical advice, emergency services, or certified hands-on training.
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
+
+
